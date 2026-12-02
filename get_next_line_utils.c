@@ -6,11 +6,32 @@
 /*   By: ayel-mac <ayel-mac@student.1337.ma>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/27 14:09:04 by ayel-mac         #+#    #+#              */
-/*   Updated: 2026/11/27 23:44:00 by ayel-mac        ###   ########.fr        */
+/*   Updated: 2026/12/02 03:06:07 by ayel-mac        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+
+size_t	ft_size(char **s)
+{
+	size_t	i;
+	size_t	j;
+	size_t	k;
+
+	i = 0;
+	k = 0;
+	while (s[i])
+	{
+		j = 0;
+		while (s[i][j])
+		{
+			j++;
+			k++;
+		}
+		i++;
+	}
+	return (k);
+}
 
 size_t	ft_strlen(char *s)
 {
@@ -24,24 +45,30 @@ size_t	ft_strlen(char *s)
 	return (i);
 }
 
-char	*ft_strjoin(char *s1, char *s2)
+char	*ft_strjoin(char *s1, char **s2)
 {
 	char	*p;
 	size_t	i;
 	size_t	j;
+	size_t	k;
 
-	p = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
+	p = malloc(ft_strlen(s1) + ft_size(s2) + 1);
 	if (!p)
-		return (NULL);
+		return (free(s1), NULL);
 	i = 0;
-	j = 0;
 	while (s1 && s1[i])
 	{
 		p[i] = s1[i];
 		i++;
 	}
-	while (s2[j])
-		p[i++] = s2[j++];
+	k = 0;
+	while (s2[k])
+	{
+		j = 0;
+		while (s2[k][j])
+			p[i++] = s2[k][j++];
+		k++;
+	}
 	p[i] = '\0';
 	free(s1);
 	return (p);
@@ -86,6 +113,7 @@ char	*get_stock(char *stock)
 		i++;
 	if (!stock[i])
 		return (free(stock), NULL);
+	i++;
 	j = 0;
 	while (stock[i + j])
 		j++;
