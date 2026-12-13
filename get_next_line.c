@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   get_next_line.c                                   :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: ayel-mac <ayel-mac@student.1337.ma>       #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/27 14:06:55 by ayel-mac         #+#    #+#              */
-/*   Updated: 2026/12/02 03:52:07 by ayel-mac        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ayel-mac <ayel-mac@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/27 14:06:55 by ayel-mac          #+#    #+#             */
+/*   Updated: 2026/12/10 20:38:11 by ayel-mac         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,14 +48,14 @@ static char	*ft_join_buffer(char *stock, char **buffer, int count)
 static char	*ft_read_stock(int fd, char *stock)
 {
 	char	*buffer[1000];
-	int		byte;
+	ssize_t	byte;
 	int		i;
 
 	i = 0;
 	byte = 1;
 	while (byte > 0 && !ft_strchr(stock, '\n'))
 	{
-		buffer[i] = malloc(BUFFER_SIZE + 1);
+		buffer[i] = malloc((size_t)BUFFER_SIZE + 1);
 		if (!buffer[i])
 			return (ft_free(buffer, i), free(stock), NULL);
 		byte = read(fd, buffer[i], BUFFER_SIZE);
